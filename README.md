@@ -29,7 +29,7 @@ The server maintains a **global sketch state** and merges data sent from clients
 Run a client to process a dataset, sketch it, and periodically send results to the server:
 
 ```bash
-go run . -client -port a -address b -sketchType c -dataSetPath d -dataSetName e -dataSetType f -mergeRate g -streamRate h
+go run . -client -port a -a b -sketchType c -dataSetPath d -Name e -Type f -merge g -stream h
 ```
 
 **Arguments**
@@ -37,13 +37,13 @@ go run . -client -port a -address b -sketchType c -dataSetPath d -dataSetName e 
 | Flag            | Default     | Description                                                                 |
 |---------------------|-----------------|-----------------------------------------------------------------------------|
 | `-port`         | `8080`      | Port of the server to connect to.                                           |
-| `-address`      | `127.0.0.1` | Server IP address.                                                          |
+| `-a`      | `127.0.0.1` | Server IP address.                                                          |
 | `-sketchType`   | `kll`       | Sketching algorithm: `kll` (KLL Sketch, default) or `count` (Count Sketch). |
 | `-dataSetPath`  | `./data/PVS 1/dataset_gps.csv` | Path to the dataset `.csv` file.                                |
-| `-dataSetName`  |  `speed_meters_per_second`         | Name of the dataset column to process (required if `-dataSetPath` is set).  |
-| `-dataSetType`  | `float`     | Data type of the column.                                                    |
-| `-mergeRate`    | `1000`      | After how many processed elements the client sends a merge request.         |
-| `-streamRate`   | `10`        | Controls how quickly data is streamed. Actual rate is `10^9 / streamRate` Hz.|
+| `-Name`  |  `speed_meters_per_second`         | Name of the dataset column to process (required if `-dataSetPath` is set).  |
+| `-Type`  | `float`     | Data type of the column.                                                    |
+| `-merge`    | `1000`      | After how many processed elements the client sends a merge request.         |
+| `-stream`   | `10`        | Controls how quickly data is streamed. Actual rate is `10^9 / streamRate` Hz.|
 
 ---
 
@@ -52,13 +52,13 @@ go run . -client -port a -address b -sketchType c -dataSetPath d -dataSetName e 
 Run a consumer to query the server’s global state:
 
 ```bash
-go run . -consumer -port a -address b
+go run . -consumer -port a -a b
 ```
 
 **Arguments**
 
 - `-port` *(optional)* — Port of the server to connect to (default: `8080`).  
-- `-address` *(optional)* — Server IP address (default: `127.0.0.1`).  
+- `-a` *(optional)* — Server IP address (default: `127.0.0.1`).  
 
 Once running, type `help` to see available commands.
 
@@ -68,6 +68,8 @@ Once running, type `help` to see available commands.
 
 - **KLL Sketch (`kll`)** — Approximate quantile sketch (default).  
 - **Count Sketch (`count`)** — Approximate frequency sketch.
+- **Augmented Sketch (`asketch`)** — Approximate heaver hitter frequency sketch.
+
 
 ---
 
@@ -89,13 +91,14 @@ go run . -port 8080
 Start two clients with the Count sketch:
 
 ```bash
-go run . -client -port 8080 -address 127.0.0.1 -sketchType count -dataSetPath ./data/pvs.csv -dataSetName speed_meters_per_second -dataSetType float -mergeRate 1000 -streamRate 10
+go run . -client -port 8080 -a 127.0.0.1 -sketchType count -dataSetPath ./data/pvs.csv -Name speed_meters_per_second -Type float -merge 1000 -stream 10
 
-go run . -client -port 8080 -address 127.0.0.1 -sketchType count -dataSetPath ./data/pvs.csv -dataSetName speed_meters_per_second -dataSetType float -mergeRate 100000 -streamRate 100
+go run . -client -port 8080 -address 127.0.0.1 -sketchType count -dataSetPath ./data/pvs.csv -Name speed_meters_per_second -Type float -merge 100000 -stream 100
 ```
 
 Start a consumer to query results:
 
 ```bash
-go run . -consumer -port 8080 -address 127.0.0.1
+go run . -consumer -port 8080 -a 127.0.0.1
 ```
+
